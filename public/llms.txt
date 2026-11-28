@@ -1,0 +1,10 @@
+# DeFi Interface Restrictions Monitor by cp0x
+
+> cp0x publishes this read-only catalog of access restrictions in official DeFi interfaces. It records restrictions declared by protocols and observed by probes, including country blocks, feature gating and wallet screening. Interface records link to the evidence behind each finding.
+
+## Links
+
+- [App](https://restricted.cp0x.com/): the live site
+- [Source code](https://github.com/cp0x-org/pi-restricted-interfaces): open-source repository
+- [DeFi Interface Restrictions Monitor on pi.cp0x.com](https://pi.cp0x.com/restricted): catalog of restrictions in official interfaces
+- [cp0x](https://cp0x.com): the community behind the site

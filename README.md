@@ -1,5 +1,7 @@
 # DeFi Interface Restrictions Monitor by cp0x
 
+Live at [restricted.cp0x.com](https://restricted.cp0x.com/).
+
 A public catalog of access restrictions in the official web interfaces of DeFi protocols: site-level geo-blocking,
 feature and asset gating by country, wallet screening, VPN detection and Terms-of-Service exclusions. For every
 interface the catalog records where the restriction is enforced (edge, frontend, a server API or the smart
