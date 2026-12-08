@@ -9,7 +9,7 @@ services:
     # The server runs Linux on x86_64: build and run linux/amd64 even on an Apple Silicon Mac (emulated there).
     platform: linux/amd64
     ports:
-      - "${PORT:-3300}:4173"
+      - "127.0.0.1:${PORT:-3300}:4173"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4173/"]
