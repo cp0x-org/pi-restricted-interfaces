@@ -1,0 +1,50 @@
+/* Patches for MUI parts the pi-ui theme leaves as they are. */
+.MuiTableCell-head .MuiTableSortLabel-root {
+  color: var(--muted);
+}
+
+.MuiTableCell-head .MuiTableSortLabel-root:hover,
+.MuiTableCell-head .MuiTableSortLabel-root:hover .MuiTableSortLabel-icon {
+  color: var(--ink2);
+}
+
+.MuiTableCell-head .MuiTableSortLabel-root.Mui-active,
+.MuiTableCell-head .MuiTableSortLabel-root.Mui-active .MuiTableSortLabel-icon {
+  color: var(--ink);
+}
+
+.MuiPagination-root .MuiPaginationItem-root {
+  color: var(--muted);
+  border-radius: var(--r-pill);
+}
+
+.MuiPagination-root .MuiPaginationItem-root.Mui-selected,
+.MuiPagination-root .MuiPaginationItem-root.Mui-selected:hover {
+  color: var(--ink);
+  background-color: var(--accent-bg);
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 2000;
+  padding: 8px 16px;
+  border-radius: var(--r-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (max-width: 899px) {
+  .restricted-shell > div > header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+    padding-block: 8px;
+  }
+}

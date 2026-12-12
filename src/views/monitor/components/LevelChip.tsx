@@ -19,7 +19,16 @@ export default function LevelChip({ level, size = 'small', withTooltip = true, o
       size={size}
       tooltip={withTooltip ? L.LEVEL_DESCRIPTIONS[level] : undefined}
       onClick={onClick}
-      sx={{ fontWeight: 700, minWidth: 36, ...(selected && { outline: '2px solid', outlineColor: 'secondary.main' }) }}
+      aria-pressed={onClick ? !!selected : undefined}
+      sx={{
+        minWidth: 28,
+        justifyContent: 'center',
+        '& .MuiChip-label': { fontSize: 13, fontWeight: 700, textAlign: 'center' },
+        // Pressed ring also on .Mui-focusVisible, where the theme resets box-shadow.
+        '&[aria-pressed="true"], &[aria-pressed="true"].Mui-focusVisible': { boxShadow: 'inset 0 0 0 1.5px currentColor' },
+        // Forced colors drop box-shadow: a border marks the pressed chip, so the outline stays the focus ring.
+        '@media (forced-colors: active)': { '&[aria-pressed="true"]': { border: '2px solid CanvasText' } }
+      }}
     />
   );
 }

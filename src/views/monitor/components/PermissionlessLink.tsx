@@ -1,5 +1,4 @@
 import Chip from '@mui/material/Chip';
-import { alpha, lighten } from '@mui/material/styles';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import LaunchIcon from '@mui/icons-material/Launch';
@@ -25,19 +24,23 @@ export default function PermissionlessLink({ entry }: { entry: InterfaceRow }) {
           rel="noopener noreferrer"
           clickable
           size="small"
-          color="primary"
-          variant="filled"
           label={a.name}
           icon={<LaunchIcon />}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
           sx={{
+            // Our link is a quiet tint, not an ad: the accent fill belongs to the main action only.
+            color: 'var(--accent)',
+            backgroundColor: 'var(--accent-bg)',
+            borderRadius: 'var(--r-pill)',
+            fontSize: 12.5,
+            fontWeight: 600,
+            textTransform: 'none',
             transition: 'background-color 150ms, box-shadow 150ms',
             '&.MuiChip-clickable:hover, &.MuiChip-clickable:focus-visible': {
-              bgcolor: (theme) => lighten(theme.palette.primary.main, 0.3),
-              boxShadow: (theme) => `0 0 0 3px ${alpha(theme.palette.primary.main, 0.35)}`
+              backgroundColor: 'var(--accent-border)',
+              boxShadow: 'inset 0 0 0 1px var(--accent-border)'
             },
-            fontWeight: 600,
-            '& .MuiChip-icon': { fontSize: 14, order: 1, ml: -0.5, mr: 0.75 }
+            '& .MuiChip-icon': { fontSize: 14, order: 1, ml: -0.5, mr: 0.75, color: 'inherit' }
           }}
         />
       ))}

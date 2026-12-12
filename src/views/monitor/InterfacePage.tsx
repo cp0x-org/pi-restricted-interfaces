@@ -19,7 +19,6 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
 import LaunchIcon from '@mui/icons-material/Launch';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -38,6 +37,7 @@ import MechanismCard from './components/MechanismCard';
 import RepoLink from './components/RepoLink';
 import StatusChip from './components/StatusChip';
 import ToneChip, { Tone, vpnTone } from './components/ToneChip';
+import { TONES } from './tones';
 import { localized, useI18n } from 'i18n';
 
 const OBS_TONE: Record<string, Tone> = {
@@ -51,7 +51,6 @@ const OBS_TONE: Record<string, Tone> = {
 };
 
 export default function InterfacePage() {
-  const theme = useTheme();
   const { id } = useParams<{ id: string }>();
   // The dashboard row is in the bundle; the whole record (notes, evidence, every observation) is its own file, loaded now.
   const row = id ? interfacesById.get(id) : undefined;
@@ -77,7 +76,7 @@ export default function InterfacePage() {
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
           {T.notFoundText(id ?? '')}
         </Typography>
-        <Button component={RouterLink} to={path('/monitor')} startIcon={<ArrowBackIcon />} variant="outlined">
+        <Button component={RouterLink} to={path('/monitor')} startIcon={<ArrowBackIcon />} variant="text">
           {T.back}
         </Button>
       </Box>
@@ -112,19 +111,19 @@ export default function InterfacePage() {
               {detail ? ` · ${detail.chains}` : ''}
             </Typography>
             {detail?.description && (
-              <Typography variant="body1" sx={{ mt: 1.5, maxWidth: 720 }}>
+              <Typography variant="body1" sx={{ mt: 1.5, maxWidth: '80ch' }}>
                 {localized(lang, detail.description, detail.description_zh)}
               </Typography>
             )}
             {row.networks.length > 0 && (
               <Stack direction="row" spacing={0.5} sx={{ mt: 1, flexWrap: 'wrap', rowGap: 0.5 }}>
                 {row.networks.map((n) => (
-                  <Chip key={n} size="small" variant="outlined" color="default" label={n} />
+                  <ToneChip key={n} tone="neutral" label={n} />
                 ))}
               </Stack>
             )}
             {row.lifecycle === 'legacy' && (
-              <Alert severity="warning" variant="outlined" sx={{ mt: 1.5, maxWidth: 720 }}>
+              <Alert severity="warning" sx={{ mt: 1.5, maxWidth: '80ch' }}>
                 <AlertTitle>{T.legacyTitle}</AlertTitle>
                 {row.lifecycle_note}
               </Alert>
@@ -142,14 +141,20 @@ export default function InterfacePage() {
                     to={path(`/monitor/${v.id}`)}
                     clickable
                     size="small"
-                    variant="outlined"
-                    color="secondary"
+                    sx={{
+                      color: TONES.neutral.fg,
+                      backgroundColor: TONES.neutral.bg,
+                      fontSize: 12,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                      borderRadius: 'var(--r-tag)'
+                    }}
                     label={v.lifecycle === 'legacy' ? `${displayName(v)} · ${t.chips.legacy}` : displayName(v)}
                   />
                 ))}
               </Stack>
             )}
-            <Typography variant="body2" sx={{ mt: 1.5, maxWidth: 720 }}>
+            <Typography variant="body2" sx={{ mt: 1.5, maxWidth: '80ch' }}>
               {restrictionsText(row, t.monitor.restrictionsTip, L.MECHANISM_LABELS, t.seo.listSep, L.LEVEL_DESCRIPTIONS['n/a'])}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 2, flexWrap: 'wrap', rowGap: 1 }}>
@@ -157,11 +162,11 @@ export default function InterfacePage() {
                 href={appHref(row)}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="outlined"
+                variant="text"
                 size="small"
-                color="secondary"
+                color="inherit"
                 endIcon={<LaunchIcon />}
-                sx={{ textTransform: 'none' }}
+                sx={{ textTransform: 'none', backgroundColor: 'var(--surface2)', color: 'var(--ink2)' }}
               >
                 {row.url.replace(/^https?:\/\//, '')}
               </Button>
@@ -170,10 +175,11 @@ export default function InterfacePage() {
                   href={row.frontend_repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="outlined"
+                  variant="text"
                   size="small"
-                  color="secondary"
+                  color="inherit"
                   startIcon={<GitHubIcon />}
+                  sx={{ backgroundColor: 'var(--surface2)', color: 'var(--ink2)' }}
                 >
                   {T.frontendCode}
                 </Button>
@@ -184,11 +190,16 @@ export default function InterfacePage() {
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="contained"
+                  variant="text"
                   size="small"
-                  color="secondary"
                   endIcon={<LaunchIcon />}
-                  sx={{ textTransform: 'none' }}
+                  sx={{
+                    textTransform: 'none',
+                    borderRadius: 'var(--r-pill)',
+                    backgroundColor: 'var(--accent-bg)',
+                    color: 'var(--accent)',
+                    '&:hover, &:focus-visible': { backgroundColor: 'var(--accent-bg)', boxShadow: 'inset 0 0 0 1px var(--accent-border)' }
+                  }}
                 >
                   {T.altPrefix} {a.name}
                 </Button>
@@ -200,9 +211,9 @@ export default function InterfacePage() {
               <Grid size={{ xs: 12 }}>
                 <Stack spacing={0.5}>
                   <Box>
-                    <RepoLink entry={detail ?? row} />
+                    <RepoLink entry={detail ?? row} large />
                   </Box>
-                  <Typography variant="body2" sx={{ color: theme.palette.grey[500] }}>
+                  <Typography variant="body2" color="text.secondary">
                     {T.frontendCode}
                     {detail?.repo_last_commit ? T.lastCommit(detail.repo_last_commit) : ''}
                   </Typography>
@@ -213,7 +224,7 @@ export default function InterfacePage() {
                   <Typography variant="h5" component="p">
                     {detail ? L.CONFIDENCE_LABELS[detail.confidence] : '…'}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: theme.palette.grey[500] }}>
+                  <Typography variant="body2" color="text.secondary">
                     {T.confidence}
                   </Typography>
                 </Stack>
@@ -223,7 +234,7 @@ export default function InterfacePage() {
                   <Typography variant="h5" component="p">
                     {dataset.meta.generated}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: theme.palette.grey[500] }}>
+                  <Typography variant="body2" color="text.secondary">
                     {T.checked}
                   </Typography>
                 </Stack>
@@ -329,10 +340,8 @@ function InterfaceDetails({ entry }: { entry: InterfaceEntry }) {
           <MechanismCard
             title={T.tos}
             chip={
-              <Chip
-                size="small"
-                variant="outlined"
-                color={entry.tos.us === 'yes' ? 'error' : entry.tos.us === 'partial' ? 'warning' : 'default'}
+              <ToneChip
+                tone={entry.tos.us === 'yes' ? 'bad' : entry.tos.us === 'partial' ? 'mild' : 'neutral'}
                 label={`${T.usPersons}: ${L.TOS_US_LABELS[entry.tos.us]}${entry.tos.us_scope ? ` (${entry.tos.us_scope})` : ''}`}
               />
             }
@@ -431,7 +440,7 @@ function InterfaceDetails({ entry }: { entry: InterfaceEntry }) {
                   </TableHead>
                   <TableBody>
                     {entry.observations.map((o) => (
-                      <TableRow key={`${o.country}-${o.region ?? ''}-${o.proxy_type}-${o.kind}-${o.url}`}>
+                      <TableRow key={`${o.country}-${o.region ?? ''}-${o.proxy_type}-${o.kind}-${o.url}`} sx={{ '&:not(.MuiTableRow-head, .MuiTableRow-footer):hover': { backgroundColor: 'transparent' } }}>
                         <TableCell sx={{ whiteSpace: 'nowrap' }}>
                           {tokenLabel(o.region ?? o.country, t.intlLocale, L.REGION_LABELS)}
                         </TableCell>

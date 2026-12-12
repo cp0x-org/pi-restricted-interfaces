@@ -129,7 +129,15 @@ export const zh: Messages = {
     support: '支持 cp0x',
     telegram: 'cp0x 的 Telegram',
     twitter: 'cp0x 的 X（Twitter）',
-    github: 'cp0x 的 GitHub'
+    github: 'cp0x 的 GitHub',
+    product: '界面限制监测',
+    openMenu: '打开导航菜单',
+    closeMenu: '关闭导航菜单',
+    siteLinks: '站点链接',
+    copied: '已复制',
+    copyFailed: '复制地址失败',
+    copyAddress: (address: string) => `复制地址 ${address}`,
+    openSource: '开源'
   },
   pageTitle: {
     monitor: 'DeFi 界面限制监测 | cp0x',

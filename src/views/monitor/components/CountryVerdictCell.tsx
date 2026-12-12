@@ -3,6 +3,7 @@ import Typography from '@mui/material/Typography';
 import { CountryVerdict } from 'types/restrictions';
 import { useI18n } from 'i18n';
 import CountryStatusChip from './CountryStatusChip';
+import { TONES } from '../tones';
 
 interface CountryVerdictCellProps {
   verdict: CountryVerdict;
@@ -32,7 +33,7 @@ export default function CountryVerdictCell({ verdict, compact = false, prefix }:
         </Stack>
         <Typography
           variant="caption"
-          color={verdict.conflict ? 'warning.main' : 'text.secondary'}
+          color={verdict.conflict ? TONES.mild.fg : 'text.secondary'}
           component="div"
           data-basis={L.BASIS_LABELS[verdict.basis]}
         >
@@ -45,7 +46,7 @@ export default function CountryVerdictCell({ verdict, compact = false, prefix }:
     <>
       <CountryStatusChip verdict={verdict} />
       {o && (
-        <Typography variant="caption" color={verdict.conflict ? 'warning.main' : 'text.secondary'} component="div">
+        <Typography variant="caption" color={verdict.conflict ? TONES.mild.fg : 'text.secondary'} component="div">
           {t.chips.probed(o.at.slice(0, 10))} · {L.PROXY_TYPE_LABELS[o.proxy_type]} · {L.OBS_STATE_LABELS[o.ui_state]}
           {verdict.conflict ? (o.ui_state === 'ok' ? t.chips.servedNotEdge : t.chips.disagreesShort) : ''}
         </Typography>

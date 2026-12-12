@@ -12,7 +12,6 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { Theme, alpha, lighten, useTheme } from '@mui/material/styles';
 import SubCard from 'ui-component/cards/SubCard';
 
 import { dataset, interfaces, interfacesById } from 'data/dataset';
@@ -20,30 +19,23 @@ import { tokenLabel } from 'data/countries';
 import { summaryMeta } from 'seo/meta';
 import { siteUrl, usePageMeta } from 'seo/usePageMeta';
 import { useI18n } from 'i18n';
-import { LEVELS, Level } from 'types/restrictions';
+import { LEVELS } from 'types/restrictions';
 import { displayName } from 'utils/restrictions';
 import { GroupRow, MECHANISM_STATES, MechanismState, avg, buildSummary, pct, share } from 'utils/summary';
 import BarList from './components/charts/BarList';
 import DonutChart from './components/charts/DonutChart';
 import ShareBar from './components/charts/ShareBar';
 import LevelChip from './components/LevelChip';
+import StatValue from './components/StatValue';
+import { TONES, levelColor } from './tones';
 
-/** Chart colours follow the chips: D red, C orange, B amber, A green, unrated grey. */
-const levelColor = (theme: Theme, level: Level): string =>
+/** Chart colours of the mechanism states follow the chip tones. */
+const stateColor = (s: MechanismState): string =>
   ({
-    D: lighten(theme.palette.error.main, 0.1),
-    C: theme.palette.orange.main,
-    B: theme.palette.warning.main,
-    A: theme.palette.success.main,
-    'n/a': alpha(theme.palette.text.secondary, 0.45)
-  })[level];
-
-const stateColor = (theme: Theme, s: MechanismState): string =>
-  ({
-    enforced: lighten(theme.palette.error.main, 0.1),
-    tos_only: alpha(theme.palette.text.secondary, 0.55),
-    none: theme.palette.success.main,
-    unknown: alpha(theme.palette.text.secondary, 0.2)
+    enforced: TONES.bad.fg,
+    tos_only: TONES.neutral.fg,
+    none: TONES.good.fg,
+    unknown: 'var(--faint)'
   })[s];
 
 function Section({ title, children, note }: { title: string; children: ReactNode; note?: ReactNode }) {
@@ -62,9 +54,7 @@ function Section({ title, children, note }: { title: string; children: ReactNode
 function Kpi({ value, label, note }: { value: ReactNode; label: string; note?: ReactNode }) {
   return (
     <Stack spacing={0.25}>
-      <Typography variant="h3" component="p">
-        {value}
-      </Typography>
+      <StatValue>{value}</StatValue>
       <Typography variant="body2" color="text.secondary">
         {label}
       </Typography>
@@ -78,7 +68,6 @@ function Kpi({ value, label, note }: { value: ReactNode; label: string; note?: R
 }
 
 export default function SummaryPage() {
-  const theme = useTheme();
   const { lang, t, L, path } = useI18n();
   const S = t.summary;
   const loc = t.intlLocale;
@@ -121,7 +110,7 @@ export default function SummaryPage() {
               <TableCell>
                 <ShareBar
                   ariaLabel={`${label(g.key)}: ${LEVELS.map((l) => `${L.LEVEL_LABELS[l]} ${g.levels[l]}`).join(', ')}`}
-                  segments={LEVELS.map((l) => ({ key: l, label: L.LEVEL_LABELS[l], value: g.levels[l], color: levelColor(theme, l) }))}
+                  segments={LEVELS.map((l) => ({ key: l, label: L.LEVEL_LABELS[l], value: g.levels[l], color: levelColor(l) }))}
                 />
               </TableCell>
               <TableCell align="right" sx={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
@@ -160,15 +149,15 @@ export default function SummaryPage() {
 
   const maxEntry = interfacesById.get(s.maxIds[0] ?? '');
   const topCountries = s.countries.slice(0, 15);
-  const siteColor = lighten(theme.palette.error.main, 0.1);
-  const featureColor = theme.palette.warning.main;
+  const siteColor = TONES.bad.fg;
+  const featureColor = TONES.mild.fg;
 
   return (
     <Box sx={{ width: '100%' }}>
       <Typography variant="h3" component="h1" gutterBottom>
         {S.title}
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: 900 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: '80ch', textWrap: 'pretty' }}>
         {S.intro(s.total, s.legacyExcluded, dataset.meta.generated)}
       </Typography>
 
@@ -211,7 +200,7 @@ export default function SummaryPage() {
                 ),
                 name: `${S.ratingTitle} ${l}`,
                 value: s.levels[l],
-                color: levelColor(theme, l)
+                color: levelColor(l)
               }))}
             />
           </Section>
@@ -235,7 +224,7 @@ export default function SummaryPage() {
                       key: st,
                       label: S.states[st],
                       value: m.counts[st],
-                      color: stateColor(theme, st)
+                      color: stateColor(st)
                     }))}
                   />
                 </Box>
@@ -243,7 +232,7 @@ export default function SummaryPage() {
               <Stack direction="row" spacing={2} sx={{ flexWrap: 'wrap', rowGap: 0.5, pt: 0.5 }}>
                 {MECHANISM_STATES.map((st) => (
                   <Stack key={st} direction="row" spacing={0.75} alignItems="center">
-                    <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: stateColor(theme, st) }} />
+                    <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: stateColor(st) }} />
                     <Typography variant="caption" color="text.secondary">
                       {S.states[st]}
                     </Typography>
@@ -314,10 +303,10 @@ export default function SummaryPage() {
                 description: L.LAYER_DESCRIPTIONS[l.key],
                 value: l.count,
                 color: {
-                  contract: lighten(theme.palette.error.main, 0.1),
-                  api: theme.palette.orange.main,
-                  frontend: theme.palette.warning.main,
-                  edge: theme.palette.secondary.main
+                  contract: TONES.bad.fg,
+                  api: TONES.warn.fg,
+                  frontend: TONES.mild.fg,
+                  edge: 'var(--ink2)'
                 }[l.key]
               }))}
             />
@@ -331,7 +320,7 @@ export default function SummaryPage() {
               rows={s.providers.map((p) => ({
                 key: p.key,
                 label: S.providers[p.key],
-                segments: [{ value: p.count, color: theme.palette.secondary.main, label: S.providers[p.key] }],
+                segments: [{ value: p.count, color: 'var(--ink2)', label: S.providers[p.key] }],
                 value: (
                   <>
                     <Box component="span" sx={{ fontWeight: 600 }}>
@@ -373,8 +362,8 @@ export default function SummaryPage() {
               ariaLabel={`${S.codeTitle}: ${S.open} ${s.open}, ${S.closed} ${s.closed}`}
               centerLabel={S.ratingCenter}
               slices={[
-                { key: 'open', label: S.open, value: s.open, color: theme.palette.success.main },
-                { key: 'closed', label: S.closed, value: s.closed, color: alpha(theme.palette.text.secondary, 0.45) }
+                { key: 'open', label: S.open, value: s.open, color: TONES.good.fg },
+                { key: 'closed', label: S.closed, value: s.closed, color: 'var(--faint)' }
               ]}
             />
           </Section>
@@ -386,12 +375,12 @@ export default function SummaryPage() {
               center={s.cp0x.restricted}
               centerLabel={S.cp0xCenter}
               slices={[
-                { key: 'covered', label: S.cp0xCovered, value: s.cp0x.covered, color: theme.palette.primary.main },
+                { key: 'covered', label: S.cp0xCovered, value: s.cp0x.covered, color: 'var(--accent)' },
                 {
                   key: 'not',
                   label: S.cp0xNot,
                   value: s.cp0x.restricted - s.cp0x.covered,
-                  color: alpha(theme.palette.text.secondary, 0.45)
+                  color: 'var(--faint)'
                 }
               ]}
             />

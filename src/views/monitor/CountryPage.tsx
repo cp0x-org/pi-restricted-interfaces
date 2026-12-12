@@ -78,7 +78,7 @@ export default function CountryPage() {
       <Typography variant="h3" component="h1" gutterBottom>
         What works from my country
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: 900 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: '80ch' }}>
         Pick a country to see which official interfaces block it, limit it to closing positions, hide features, or only mention it in the
         Terms of Service. Wallet screening and VPN detection apply regardless of country and are shown separately. Your choice is not sent
         anywhere: the page is static.
@@ -99,7 +99,7 @@ export default function CountryPage() {
                     label={`${COUNTRY_STATUS_LABELS[s]}: ${counts[s]}`}
                     tooltip={COUNTRY_STATUS_DESCRIPTIONS[s]}
                     onClick={() => toggleStatus(s)}
-                    sx={{ ...(statusFilter.includes(s) && { outline: '2px solid', outlineColor: 'secondary.main' }) }}
+                    sx={{ ...(statusFilter.includes(s) && { outline: '2px solid var(--accent)', outlineOffset: '2px' }) }}
                   />
                 ))}
               </Stack>

@@ -36,7 +36,7 @@ export const CopyableAddress = ({ address, symbol, onClick }: CopyableAddressPro
         display: 'flex',
         alignItems: 'center',
         '&:hover .copy-icon': {
-          opacity: 1
+          color: 'var(--ink2)'
         }
       }}
       onClick={onClick}
@@ -49,10 +49,10 @@ export const CopyableAddress = ({ address, symbol, onClick }: CopyableAddressPro
           sx={{
             ml: 1,
             cursor: 'pointer',
-            opacity: 0.3,
-            transition: 'opacity 0.2s',
+            color: 'var(--muted)',
+            transition: 'color 0.2s',
             '&:hover': {
-              opacity: 1
+              color: 'var(--ink)'
             }
           }}
           className="copy-icon"

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { piUiLicenses } from '@cp0x/pi-ui/vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import svgr from 'vite-plugin-svgr';
 import { buildSeoFiles, loadDataset } from './src/seo/prerender';
@@ -104,6 +105,7 @@ export default defineConfig(({ mode }) => {
     base: API_URL,
     plugins: [
       react(),
+      piUiLicenses(),
       tsconfigPaths(),
       svgr({
         svgrOptions: {

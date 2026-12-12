@@ -5,37 +5,31 @@ import Card from '@mui/material/Card';
 import CardActions from '@mui/material/CardActions';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
-import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
-
-// project imports
-import { ThemeMode } from 'config';
-import useConfig from 'hooks/useConfig';
 
 interface SubCardProps {
   children: ReactNode | string | null;
   content?: boolean;
   className?: string;
   contentClass?: string;
-  darkTitle?: boolean;
   secondary?: ReactNode | string;
   sx?: {};
   contentSX?: {};
   footerSX?: {};
   title?: ReactNode | string;
   actions?: ReactNode | string;
-  /** Element for the title (e.g. 'h2') so pages keep a correct heading outline; the visual style stays h5/h4. */
+  /** Element for the title (e.g. 'h2') so pages keep a correct heading outline; the visual style stays subtitle1. */
   titleComponent?: React.ElementType;
 }
 
 // ==============================|| CUSTOM SUB CARD ||============================== //
 
+/** A pi-ui card: fill and shadow from the theme, no frame, no rule lines (padding separates header and content). */
 export default function SubCard({
   children,
   className,
   content = true,
   contentClass,
-  darkTitle,
   secondary,
   sx = {},
   contentSX = {},
@@ -45,27 +39,20 @@ export default function SubCard({
   titleComponent,
   ...others
 }: SubCardProps) {
-  const { mode } = useConfig();
-  const defaultShadow = mode === ThemeMode.DARK ? '0 2px 14px 0 rgb(33 150 243 / 10%)' : '0 2px 14px 0 rgb(32 40 45 / 8%)';
-
   return (
-    <Card sx={{ border: '1px solid', borderColor: 'divider', ':hover': { boxShadow: defaultShadow }, ...sx }} {...others}>
+    <Card className={className} sx={sx} {...others}>
       {/* card header and action */}
-      {!darkTitle && title && (
+      {title && (
         <CardHeader
-          sx={{ p: 2.5 }}
+          sx={{ p: 2.5, pb: content ? 0 : 2.5 }}
           title={
-            <Typography variant="h5" component={titleComponent ?? 'h5'}>
+            <Typography variant="subtitle1" component={titleComponent ?? 'h5'} sx={{ fontSize: 14, fontWeight: 600 }}>
               {title}
             </Typography>
           }
           action={secondary}
         />
       )}
-      {darkTitle && title && <CardHeader sx={{ p: 2.5 }} title={<Typography variant="h4">{title}</Typography>} action={secondary} />}
-
-      {/* content & header divider */}
-      {title && <Divider />}
 
       {/* card content */}
       {content && (
@@ -75,10 +62,7 @@ export default function SubCard({
       )}
       {!content && children}
 
-      {/* actions & footer divider */}
-      {actions && <Divider />}
-
-      {actions && <CardActions sx={{ p: 2.5, ...footerSX }}>{actions}</CardActions>}
+      {actions && <CardActions sx={{ p: 2.5, pt: 0, ...footerSX }}>{actions}</CardActions>}
     </Card>
   );
 }

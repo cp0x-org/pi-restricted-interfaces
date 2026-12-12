@@ -20,6 +20,7 @@ export default function FilterSelect<T extends string>({ label, options, value, 
       value={value}
       onChange={(_, v) => onChange(v)}
       getOptionLabel={(o) => (getLabel ? getLabel(o) : o)}
+      slotProps={{ chip: { size: 'small', sx: { fontSize: 12, textTransform: 'none' } } }}
       renderInput={(params) => <TextField {...params} label={label} />}
     />
   );

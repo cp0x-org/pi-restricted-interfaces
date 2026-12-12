@@ -13,12 +13,12 @@
 
     /* target the scrollbar thumb for light mode */
     *::-webkit-scrollbar-thumb {
-        background-color: #aaa;
+        background-color: var(--faint);
         border-radius: 10px;
     }
 
     *::-webkit-scrollbar-thumb:hover {
-        background-color: #697586;
+        background-color: var(--muted);
     }
 
     /* remove buttons */

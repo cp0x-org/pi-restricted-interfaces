@@ -2,10 +2,10 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
 import { interfaces, levelCounts, openSourceCount, permissionlessCount } from 'data/dataset';
 import { LEVELS, Level } from 'types/restrictions';
 import LevelChip from './LevelChip';
+import StatValue from './StatValue';
 import { useI18n } from 'i18n';
 import BrandText from 'ui-component/BrandText';
 
@@ -15,13 +15,10 @@ interface StatTilesProps {
 }
 
 function Tile({ value, label, accent = false }: { value: number; label: string; accent?: boolean }) {
-  const theme = useTheme();
   return (
     <Stack spacing={0.5}>
-      <Typography variant="h4" component="p" sx={accent ? { color: 'primary.main' } : undefined}>
-        {value}
-      </Typography>
-      <Typography variant="body2" sx={{ color: theme.palette.grey[500] }}>
+      <StatValue accent={accent}>{value}</StatValue>
+      <Typography sx={{ fontSize: 13, color: 'var(--muted)' }}>
         <BrandText text={label} />
       </Typography>
     </Stack>
@@ -31,7 +28,7 @@ function Tile({ value, label, accent = false }: { value: number; label: string; 
 export default function StatTiles({ activeLevels = [], onLevelClick }: StatTilesProps) {
   const { t } = useI18n();
   return (
-    <Paper sx={{ p: 2.5, mb: 3 }}>
+    <Paper data-ui="stat-tiles" sx={{ p: 2.5, mb: 3 }}>
       <Grid container spacing={2} alignItems="center">
         <Grid size={{ xs: 6, md: 'auto' }} sx={{ pr: { md: 2 } }}>
           <Tile value={interfaces.length} label={t.tiles.interfaces} />
