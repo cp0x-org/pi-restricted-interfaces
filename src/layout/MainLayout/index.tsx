@@ -108,7 +108,7 @@ export default function MainLayout() {
     // AppShell renders plain anchors: route Home through React Router.
     if (href === homeHref && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
-      navigate(path('/monitor'));
+      navigate(path('/monitor'), { replace: location.pathname === path('/monitor') && location.search === '' && location.hash === '' });
     }
   };
 
