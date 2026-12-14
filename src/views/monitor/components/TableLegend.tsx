@@ -73,6 +73,7 @@ export default function TableLegend() {
       <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Button
           size="small"
+          variant="text"
           startIcon={<InfoOutlined />}
           endIcon={<ExpandMore sx={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }} />}
           aria-expanded={open}
@@ -84,7 +85,7 @@ export default function TableLegend() {
         </Button>
       </Box>
       <Collapse in={open}>
-        <Paper id="monitor-legend" variant="outlined" sx={{ p: 2.5, mt: 1 }}>
+        <Paper id="monitor-legend" sx={{ p: 2.5, mt: 1, backgroundColor: 'var(--surface2)', borderRadius: 'var(--r-card)' }}>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, columnGap: 5, rowGap: 2.5 }}>
             <Stack spacing={2.5}>
               <LegendGroup title={t.monitor.cols.level}>

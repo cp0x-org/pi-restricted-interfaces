@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 interface Slice {
   key: string;
@@ -36,7 +35,6 @@ const pctOf = (value: number, total: number) => (total ? `${Math.round((value / 
  * puts the slice's share in the middle.
  */
 export default function DonutChart({ slices, center, centerLabel, ariaLabel, size = 168 }: DonutChartProps) {
-  const theme = useTheme();
   const [active, setActive] = useState<string | null>(null);
   const total = slices.reduce((s, x) => s + x.value, 0);
   const thickness = Math.round(size * 0.16);
@@ -72,7 +70,7 @@ export default function DonutChart({ slices, center, centerLabel, ariaLabel, siz
               cy={size / 2}
               r={r}
               fill="none"
-              stroke={alpha(theme.palette.text.secondary, 0.12)}
+              stroke="var(--surface3)"
               strokeWidth={thickness}
             />
             {total > 0 &&
@@ -154,9 +152,9 @@ export default function DonutChart({ slices, center, centerLabel, ariaLabel, siz
               borderRadius: '6px',
               outline: 'none',
               transition: 'background-color 120ms, opacity 120ms',
-              bgcolor: active === s.key ? alpha(theme.palette.text.primary, 0.06) : 'transparent',
+              bgcolor: active === s.key ? 'var(--surface3-alt)' : 'transparent',
               opacity: active && active !== s.key ? 0.6 : 1,
-              '&:focus-visible': { boxShadow: `0 0 0 2px ${alpha(theme.palette.secondary.main, 0.6)}` }
+              '&:focus-visible': { boxShadow: '0 0 0 2px var(--accent)' }
             }}
           >
             <Stack direction="row" spacing={1.25} alignItems="center">

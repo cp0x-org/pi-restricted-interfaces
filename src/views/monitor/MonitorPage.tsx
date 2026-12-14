@@ -338,7 +338,7 @@ export default function MonitorPage() {
   const paginated = filtered.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
 
   // Every column sorts; definitions open on hover and when the sort button receives keyboard focus.
-  const dottedSx = { borderBottom: '1px dotted', borderColor: 'text.secondary', cursor: 'help' };
+  const dottedSx = { borderBottom: '1px dotted var(--muted)', cursor: 'help' };
 
   const header = (field: SortableField, label: string, tip?: string) => {
     const sortLabel = (
@@ -371,13 +371,13 @@ export default function MonitorPage() {
       <Typography variant="h3" component="h1" gutterBottom>
         {t.monitor.title}
       </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: 900 }}>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 3, maxWidth: '80ch', textWrap: 'pretty' }}>
         {t.monitor.intro(interfaces.length, dataset.meta.catalog_total, dataset.meta.generated)}
       </Typography>
 
       <StatTiles activeLevels={levelFilter} onLevelClick={toggleLevel} />
 
-      <Grid container spacing={2} sx={{ mb: 2 }}>
+      <Grid container spacing={2} sx={{ mb: 2 }} data-ui="filters">
         {/* Search stays separate from the filters, narrowing by name or domain as you type. */}
         <Grid size={{ xs: 12 }}>
           <TextField
@@ -472,7 +472,9 @@ export default function MonitorPage() {
                   label={`${L.COUNTRY_STATUS_LABELS[st]}: ${statusCounts[st]}`}
                   tooltip={L.COUNTRY_STATUS_DESCRIPTIONS[st]}
                   onClick={() => toggleStatus(st)}
-                  sx={{ ...(statusFilter.includes(st) && { outline: '2px solid', outlineColor: 'secondary.main' }) }}
+                  aria-pressed={statusFilter.includes(st)}
+                  // Selected = a ring inside the chip in its own colour; the outline stays the keyboard focus ring; forced colors drop box-shadow, so a border marks the pressed chip there.
+                  sx={{ '&[aria-pressed="true"], &[aria-pressed="true"].Mui-focusVisible': { boxShadow: 'inset 0 0 0 1.5px currentColor' }, '@media (forced-colors: active)': { '&[aria-pressed="true"]': { border: '2px solid CanvasText' } } }}
                 />
               ))}
             </Stack>
@@ -520,7 +522,7 @@ export default function MonitorPage() {
 
       {/* On narrow screens each interface gets a card: a 1000 px table would hide most columns behind horizontal scrolling. */}
       {narrow ? (
-        <Stack spacing={1.5} sx={{ mb: 2 }}>
+        <Stack spacing={1.5} sx={{ mb: 2 }} data-ui="monitor-cards">
           <Stack direction="row" spacing={1} alignItems="center">
             <TextField
               select
@@ -559,14 +561,14 @@ export default function MonitorPage() {
           )}
         </Stack>
       ) : (
-        <TableContainer component={Paper} sx={{ mb: 2 }}>
+        <TableContainer component={Paper} data-ui="monitor-table" sx={{ mb: 2 }}>
           <Table
             size="small"
             aria-label={t.monitor.tableLabel}
             sx={{
               minWidth: 1000,
               // tighter cells so that all columns fit the container even with the country column
-              '& .MuiTableCell-root': { px: 1 },
+              '& .MuiTableCell-root': { px: { xs: 0.75, xl: 1 } },
               '& .MuiTableCell-root:first-of-type': { pl: 2 }
             }}
           >
@@ -588,8 +590,8 @@ export default function MonitorPage() {
             <TableBody>
               {paginated.map((i) => {
                 return (
-                  // No hover highlight on the row: only our permissionless button lights up.
-                  <TableRow key={i.id} onClick={() => navigate(path(`/monitor/${i.id}`))} sx={{ cursor: 'pointer' }}>
+                  // No row hover highlight; the key repeats the theme's selector, as a plain &:hover loses on specificity.
+                  <TableRow key={i.id} sx={{ cursor: 'pointer', '&:not(.MuiTableRow-head, .MuiTableRow-footer):hover': { backgroundColor: 'transparent' } }} onClick={() => navigate(path(`/monitor/${i.id}`))}>
                     <TableCell>
                       {/* Two fixed lines (name, then legacy chip + networks) keep every row the same height. */}
                       <Box sx={{ whiteSpace: 'nowrap' }}>
@@ -612,12 +614,7 @@ export default function MonitorPage() {
                       </Box>
                       <Stack direction="row" spacing={0.5} alignItems="center" sx={{ whiteSpace: 'nowrap' }}>
                         {i.lifecycle === 'legacy' && (
-                          <ToneChip
-                            tone="neutral"
-                            label={t.chips.legacy}
-                            tooltip={i.lifecycle_note ?? t.legend.legacy}
-                            sx={{ height: 18, '& .MuiChip-label': { px: 0.75, fontSize: '0.6875rem' } }}
-                          />
+                          <ToneChip tone="neutral" label={t.chips.legacy} tooltip={i.lifecycle_note ?? t.legend.legacy} />
                         )}
                         <Tooltip
                           title={i.networks.join(', ')}
@@ -699,12 +696,12 @@ export default function MonitorPage() {
                         underline="hover"
                         variant="body2"
                         title={i.url}
-                        sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, whiteSpace: 'nowrap', maxWidth: 220 }}
+                        sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, whiteSpace: 'nowrap', maxWidth: 220, color: 'var(--ink2)' }}
                       >
                         <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {officialHost(i)}
                         </Box>
-                        <LaunchIcon sx={{ fontSize: 14, flexShrink: 0 }} />
+                        <LaunchIcon sx={{ fontSize: 14, flexShrink: 0, color: 'var(--muted)' }} />
                       </Link>
                     </TableCell>
                     <TableCell>
@@ -746,7 +743,6 @@ export default function MonitorPage() {
             count={pageCount}
             page={currentPage}
             onChange={(_: React.ChangeEvent<unknown>, p: number) => setPage(p)}
-            color="primary"
           />
         </Box>
       </Box>

@@ -66,7 +66,15 @@ export const en = {
     support: 'Support cp0x',
     telegram: 'cp0x on Telegram',
     twitter: 'cp0x on X (Twitter)',
-    github: 'cp0x on GitHub'
+    github: 'cp0x on GitHub',
+    product: 'Restrictions Monitor',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    siteLinks: 'Site links',
+    copied: 'Copied',
+    copyFailed: 'Failed to copy address',
+    copyAddress: (address: string) => `Copy address ${address}`,
+    openSource: 'Open source'
   },
   pageTitle: {
     monitor: 'DeFi Interface Restrictions Monitor | cp0x',

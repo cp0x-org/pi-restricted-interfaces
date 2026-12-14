@@ -3,7 +3,6 @@ import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { alpha, useTheme } from '@mui/material/styles';
 
 interface BarSegment {
   value: number;
@@ -34,7 +33,6 @@ interface BarListProps {
 
 /** Horizontal bars with a fixed label column; every number is also printed as text. */
 export default function BarList({ rows, max, ariaLabel, labelWidth = 150 }: BarListProps) {
-  const theme = useTheme();
   const scale =
     max ??
     Math.max(
@@ -72,7 +70,7 @@ export default function BarList({ rows, max, ariaLabel, labelWidth = 150 }: BarL
               )}
             </Typography>
             <Box
-              sx={{ position: 'relative', height: 12, borderRadius: 6, bgcolor: alpha(theme.palette.text.secondary, 0.08) }}
+              sx={{ position: 'relative', height: 12, borderRadius: 6, bgcolor: 'var(--surface3)' }}
               title={r.segments.map((s) => `${s.label}: ${s.value}`).join(' · ')}
             >
               {r.ghost !== undefined && r.ghost > 0 && (
@@ -82,7 +80,7 @@ export default function BarList({ rows, max, ariaLabel, labelWidth = 150 }: BarL
                     inset: 0,
                     width: `${(r.ghost / scale) * 100}%`,
                     borderRadius: 6,
-                    border: `1px dashed ${alpha(theme.palette.text.secondary, 0.55)}`
+                    border: '1px dashed var(--muted)'
                   }}
                 />
               )}

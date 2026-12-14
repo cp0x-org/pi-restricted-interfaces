@@ -274,9 +274,9 @@ check('test address rendered', (await page.getByText(/0x098B\S*2f96/).count()) >
 // 7. mobile
 await page.setViewportSize({ width: 375, height: 800 });
 await go('/monitor');
-await page.locator('button:has(svg.tabler-icon-menu-2)').first().click();
+await page.getByRole('button', { name: 'Open navigation menu' }).click();
 await page.waitForTimeout(300);
-const ext = page.locator('.MuiDrawer-paper a', { hasText: 'Permissionless Interfaces' });
+const ext = page.getByRole('navigation', { name: 'Site links' }).getByRole('link', { name: 'Permissionless Interfaces' });
 check('mobile menu external link', (await ext.getAttribute('target')) === '_blank' && (await ext.getAttribute('href')) === 'https://pi.cp0x.com');
 // phones get one card per interface instead of the table, and the page must not scroll sideways
 await page.locator('body').click({ position: { x: 5, y: 5 } }).catch(() => {});

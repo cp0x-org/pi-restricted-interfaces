@@ -31,7 +31,6 @@ export default function LanguageSwitcher() {
         aria-expanded={open ? 'true' : undefined}
         onClick={(e) => setAnchor(e.currentTarget)}
         color="inherit"
-        variant="outlined"
         startIcon={<TranslateIcon sx={{ fontSize: 18 }} />}
         endIcon={<ExpandMoreIcon sx={{ fontSize: 18 }} />}
         sx={{
@@ -40,12 +39,14 @@ export default function LanguageSwitcher() {
           minWidth: 0,
           px: 1.25,
           height: 40,
-          borderRadius: '8px',
-          borderColor: 'divider',
-          color: 'text.primary',
+          borderRadius: 'var(--r-pill)',
+          bgcolor: 'var(--surface2)',
+          boxShadow: 'var(--sh-button)',
+          color: 'var(--ink)',
           whiteSpace: 'nowrap',
           '& .MuiButton-startIcon': { mr: 0.5 },
-          '& .MuiButton-endIcon': { ml: 0.25 }
+          '& .MuiButton-endIcon': { ml: 0.25 },
+          '&[aria-expanded="true"], &[aria-expanded="true"]:hover': { bgcolor: 'var(--accent-bg)' }
         }}
       >
         {current.short}
@@ -57,7 +58,7 @@ export default function LanguageSwitcher() {
         onClose={() => setAnchor(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        slotProps={{ list: { 'aria-labelledby': 'language-button' } }}
+        slotProps={{ list: { 'aria-labelledby': 'language-button' }, paper: { sx: { mt: 1 } } }}
       >
         {LANGS.map((l) => (
           <MenuItem

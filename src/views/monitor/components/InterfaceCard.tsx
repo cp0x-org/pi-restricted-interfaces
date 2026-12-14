@@ -30,7 +30,8 @@ interface InterfaceCardProps {
 export default function InterfaceCard({ entry: i, to, onOpen, officialHost, geoCaption, featureCaption, verdicts }: InterfaceCardProps) {
   const { t, L } = useI18n();
   return (
-    <Paper variant="outlined" onClick={onOpen} sx={{ p: 2, cursor: 'pointer', '&:hover': { borderColor: 'text.secondary' } }}>
+    // Hover adds a ring on top of the resting shadow, not a lighter fill: a lighter fill drops translucent tone chip text below AA.
+    <Paper onClick={onOpen} sx={{ p: 2, cursor: 'pointer', '&:hover': { boxShadow: 'var(--sh-card), inset 0 0 0 1px var(--accent-border)' } }}>
       <Stack direction="row" spacing={1.5} alignItems="flex-start" justifyContent="space-between">
         <Box sx={{ minWidth: 0 }}>
           <Link
@@ -132,10 +133,10 @@ export default function InterfaceCard({ entry: i, to, onOpen, officialHost, geoC
           onClick={(e) => e.stopPropagation()}
           underline="hover"
           variant="body2"
-          sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, whiteSpace: 'nowrap' }}
+          sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, whiteSpace: 'nowrap', color: 'var(--ink2)' }}
         >
           {officialHost}
-          <LaunchIcon sx={{ fontSize: 14 }} />
+          <LaunchIcon sx={{ fontSize: 14, color: 'var(--muted)' }} />
         </Link>
         <Stack direction="row" spacing={0.75} alignItems="center">
           <Typography variant="caption" color="text.secondary">

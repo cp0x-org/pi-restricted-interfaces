@@ -6,6 +6,7 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import { InterfaceRow } from 'types/restrictions';
 import { repoShortLabel } from 'utils/restrictions';
 import { useI18n } from 'i18n';
+import { TONES } from '../tones';
 import { displayName } from 'utils/restrictions';
 
 interface RepoLinkProps {
@@ -15,9 +16,11 @@ interface RepoLinkProps {
   full?: boolean;
   /** Table mode: a GitHub icon linking to the repository, or a dash when there is no public code. */
   compact?: boolean;
+  /** Page-header fact: the state or repository link is set in the h5 value style, like the other facts. */
+  large?: boolean;
 }
 
-export default function RepoLink({ entry, full = false, compact = false }: RepoLinkProps) {
+export default function RepoLink({ entry, full = false, compact = false, large = false }: RepoLinkProps) {
   const { t, L } = useI18n();
   const state = L.REPO_STATE_LABELS[entry.repo_state];
   if (compact) {
@@ -36,7 +39,7 @@ export default function RepoLink({ entry, full = false, compact = false }: RepoL
           rel="noopener noreferrer"
           aria-label={t.chips.frontendCodeOf(displayName(entry))}
           onClick={(e) => e.stopPropagation()}
-          sx={{ display: 'inline-flex', color: entry.repo_state === 'open' ? 'secondary.main' : 'text.secondary' }}
+          sx={{ display: 'inline-flex', color: entry.repo_state === 'open' ? TONES.good.fg : 'text.secondary' }}
         >
           <GitHubIcon sx={{ fontSize: 20 }} />
         </Link>
@@ -46,7 +49,7 @@ export default function RepoLink({ entry, full = false, compact = false }: RepoL
   if (!entry.frontend_repo) {
     return (
       <Tooltip title={entry.repo_status} arrow placement="top">
-        <Typography variant="body2" color="text.secondary" component="span" sx={{ cursor: 'help' }}>
+        <Typography variant={large ? 'h5' : 'body2'} color="text.secondary" component="span" sx={{ cursor: 'help' }}>
           {state}
         </Typography>
       </Tooltip>
@@ -54,14 +57,14 @@ export default function RepoLink({ entry, full = false, compact = false }: RepoL
   }
   return (
     <Tooltip title={entry.repo_status} arrow placement="top">
-      <Stack direction="row" spacing={0.5} alignItems="center" component="span" sx={{ display: 'inline-flex' }}>
-        <GitHubIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
+      <Stack direction="row" spacing={0.5} alignItems="center" component="span" sx={{ display: 'inline-flex', ...(large && { fontSize: 'h5.fontSize' }) }}>
+        <GitHubIcon sx={{ fontSize: large ? '1em' : 16, color: 'text.secondary' }} />
         <Link
           href={entry.frontend_repo}
           target="_blank"
           rel="noopener noreferrer"
           underline="hover"
-          variant="body2"
+          variant={large ? 'h5' : 'body2'}
           onClick={(e) => e.stopPropagation()}
         >
           {full ? repoShortLabel(entry.frontend_repo) : state}
