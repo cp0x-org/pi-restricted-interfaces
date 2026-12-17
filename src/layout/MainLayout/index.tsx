@@ -91,7 +91,6 @@ export default function MainLayout() {
   }, [downMD]);
 
   const nav = [
-    { label: t.layout.home, href: homeHref },
     { label: t.layout.permissionless, href: PI_URL, newTab: true },
     { label: t.layout.referrals, href: CP0X_URL, newTab: true }
   ];
