@@ -55,7 +55,6 @@ export const en = {
   layout: {
     home: 'Home',
     permissionless: 'Permissionless Interfaces',
-    referrals: 'cp0x Referrals',
     menu: 'Menu',
     skip: 'Skip to content',
     sections: 'Sections',

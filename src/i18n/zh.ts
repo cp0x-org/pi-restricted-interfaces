@@ -118,7 +118,6 @@ export const zh: Messages = {
   layout: {
     home: '首页',
     permissionless: '无需许可界面',
-    referrals: 'cp0x 推荐计划',
     menu: '菜单',
     skip: '跳到主要内容',
     sections: '栏目',
