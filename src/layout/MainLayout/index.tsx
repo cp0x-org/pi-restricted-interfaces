@@ -1,6 +1,9 @@
 import { useEffect, type MouseEvent } from 'react';
 import { Link as RouterLink, Outlet, useHref, useLocation, useNavigate } from 'react-router-dom';
 import { AppShell } from '@cp0x/pi-ui';
+// The top menu of cp0x.com, the same in every cp0x interface: registers <cp0x-site-menu>.
+import '@cp0x/site-menu';
+import type {} from '@cp0x/site-menu/react';
 
 // material-ui
 import { styled, useTheme } from '@mui/material/styles';
@@ -38,9 +41,6 @@ const SectionTab = styled((props: TabProps<typeof RouterLink>) => <Tab disableRi
     backgroundColor: 'var(--accent-bg)'
   }
 });
-
-const CP0X_URL = 'https://cp0x.com';
-const PI_URL = 'https://pi.cp0x.com';
 
 export default function MainLayout() {
   const theme = useTheme();
@@ -90,10 +90,6 @@ export default function MainLayout() {
     downMD && handlerDrawerOpen(false);
   }, [downMD]);
 
-  const nav = [
-    { label: t.layout.permissionless, href: PI_URL, newTab: true },
-    { label: t.layout.referrals, href: CP0X_URL, newTab: true }
-  ];
   const socialLinks = socials.map(({ labelKey, ...social }) => ({ ...social, label: t.layout[labelKey] }));
   const localizedFooterLinks = footerLinks.map(({ href, label, labelKey, newTab }) => ({ href, newTab, label: labelKey ? t.layout[labelKey] : (label ?? href) }));
 
@@ -121,7 +117,8 @@ export default function MainLayout() {
       <AppShell
         product={t.layout.product}
         homeHref={homeHref}
-        nav={nav}
+        // The short header: cp0x, Permissionless Interfaces and More leave room for the interface's own controls.
+        menu={<cp0x-site-menu locale={lang} compact />}
         labels={{
           menu: t.layout.openMenu,
           closeMenu: t.layout.closeMenu,

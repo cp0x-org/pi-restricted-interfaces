@@ -274,9 +274,10 @@ check('test address rendered', (await page.getByText(/0x098B\S*2f96/).count()) >
 // 7. mobile
 await page.setViewportSize({ width: 375, height: 800 });
 await go('/monitor');
-await page.getByRole('button', { name: 'Open navigation menu' }).click();
+// The header menu is <cp0x-site-menu>: on a phone its burger opens a drawer that is a child of <body>.
+await page.locator('cp0x-site-menu').getByRole('button', { name: 'More' }).click();
 await page.waitForTimeout(300);
-const ext = page.getByRole('navigation', { name: 'Site links' }).getByRole('link', { name: 'Permissionless Interfaces' });
+const ext = page.locator('[data-cp0x-site-menu-drawer]').getByRole('link', { name: 'Permissionless Interfaces' });
 check('mobile menu external link', (await ext.getAttribute('target')) === '_blank' && (await ext.getAttribute('href')) === 'https://pi.cp0x.com');
 // phones get one card per interface instead of the table, and the page must not scroll sideways
 await page.locator('body').click({ position: { x: 5, y: 5 } }).catch(() => {});
@@ -298,7 +299,8 @@ const noise = /walletconnect|web3modal|reown|Allowlist|403|pulse\.|Lit is in dev
 const bad = console_.filter((l) => !noise.test(l));
 check('no unexpected console errors/warnings', bad.length === 0, bad.slice(0, 5).join(' | '));
 check('no missing assets (404)', missing.length === 0, missing.slice(0, 5).join(' | '));
-const externalHosts = [...requests].filter((h) => !/walletconnect|web3modal|reown|fonts\.|gstatic/.test(h));
+// cp0x.com serves the icons of the header menu (<cp0x-site-menu>).
+const externalHosts = [...requests].filter((h) => !/walletconnect|web3modal|reown|fonts\.|gstatic|^cp0x\.com$/.test(h));
 check('no unexpected external requests', externalHosts.length === 0, externalHosts.join(', '));
 
 await browser.close();

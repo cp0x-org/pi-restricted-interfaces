@@ -46,5 +46,11 @@
     height: auto;
     min-height: 64px;
     padding-block: 8px;
+    /* A row that wrapped keeps to the end: the burger of the site menu stays under the controls. */
+    justify-content: flex-end;
+  }
+
+  .restricted-shell > div > header > :first-child {
+    margin-inline-end: auto;
   }
 }
